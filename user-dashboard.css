@@ -1,0 +1,147 @@
+/* General Styles */
+body {
+  background-color: #f7f9fc;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+.navbar {
+  padding: 0.75rem 1.5rem;
+}
+
+.navbar-brand {
+  font-weight: 600;
+  font-size: 1.25rem;
+}
+
+.card {
+  border-radius: 10px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+}
+
+.card-header {
+  background-color: #f1f3f5;
+  font-weight: 600;
+  font-size: 1rem;
+}
+
+.btn-primary {
+  background-color: #0069d9;
+  border: none;
+}
+
+.btn-primary:hover {
+  background-color: #0053ba;
+}
+
+.btn-success {
+  background-color: #28a745;
+  border: none;
+}
+
+.btn-success:hover {
+  background-color: #218838;
+}
+
+.btn-outline-primary {
+  border-color: #0069d9;
+  color: #0069d9;
+}
+
+.btn-outline-primary:hover {
+  background-color: #0069d9;
+  color: white;
+}
+
+.btn-outline-danger {
+  border-color: #dc3545;
+  color: #dc3545;
+}
+
+.btn-outline-danger:hover {
+  background-color: #dc3545;
+  color: white;
+}
+
+.form-label {
+  font-weight: 500;
+}
+
+input[type="file"] {
+  padding: 8px;
+  font-size: 0.95rem;
+}
+
+select.form-select {
+  font-size: 0.95rem;
+}
+
+/* License Box Styles */
+.license-box {
+  border: 1px solid #dee2e6;
+  border-radius: 12px;
+  padding: 1rem;
+  margin-bottom: 1rem;
+  background-color: #ffffff;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+  transition: background-color 0.3s ease, border-color 0.3s ease;
+}
+
+.license-box h6 {
+  margin: 0 0 0.5rem;
+  font-weight: 600;
+}
+
+.license-box .btn {
+  font-size: 0.85rem;
+  padding: 4px 12px;
+  margin-top: 0.5rem;
+}
+
+.license-box .btn.applied {
+  background-color: #cce5ff;
+  border-color: #b8daff;
+  color: #004085;
+  cursor: default;
+}
+
+.license-box.applied {
+  border-color: #b8daff;
+  background-color: #e9f5ff;
+}
+
+.license-box.granted {
+  border-color: #28a745;
+  background-color: #e6f9ed;
+  color: #155724;
+}
+
+/* Scheme List */
+#schemeList li {
+  margin-bottom: 6px;
+  padding-left: 1rem;
+  position: relative;
+}
+
+#schemeList li::before {
+  content: '•';
+  position: absolute;
+  left: 0;
+  color: #007bff;
+}
+
+/* Responsive Tweaks */
+@media (max-width: 576px) {
+  .card {
+    padding: 0.75rem;
+  }
+  .license-box {
+    padding: 0.75rem;
+  }
+  .license-box h6 {
+    font-size: 0.95rem;
+  }
+  .license-box .btn {
+    font-size: 0.75rem;
+    padding: 4px 10px;
+  }
+}

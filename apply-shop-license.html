@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Apply for Shop & Establishment License</title>
+  <link rel="stylesheet" href="apply-shop-license.css" />
+</head>
+<body>
+  <div class="container">
+    <h2>Shop & Establishment License Application</h2>
+    <form id="licenseForm" enctype="multipart/form-data">
+      <fieldset>
+        <legend>Personal Details</legend>
+        <label>Full Name <input type="text" name="fullName" required /></label>
+        <label>Father's / Spouse Name <input type="text" name="guardianName" required /></label>
+        <label>Residential Address <input type="text" name="resAddress" required /></label>
+        <label>Mobile Number <input type="tel" name="mobile" required /></label>
+        <label>Email ID <input type="email" name="email" required /></label>
+        <label>Aadhaar Number <input type="text" name="aadhaar" required /></label>
+        <label>PAN Number <input type="text" name="pan" required /></label>
+      </fieldset>
+
+      <fieldset>
+        <legend>Establishment Details</legend>
+        <label>Establishment Name <input type="text" name="estName" required /></label>
+        <label>Type of Business <input type="text" name="businessType" required /></label>
+        <label>Nature of Business <textarea name="nature" required></textarea></label>
+        <label>Establishment Address <input type="text" name="estAddress" required /></label>
+        <label>Date of Commencement <input type="date" name="commDate" required /></label>
+        <label>No. of Employees (Male) <input type="number" name="empMale" min="0" required /></label>
+        <label>No. of Employees (Female) <input type="number" name="empFemale" min="0" required /></label>
+        <label>No. of Employees (Other) <input type="number" name="empOther" min="0" required /></label>
+      </fieldset>
+
+      <fieldset>
+        <legend>Document Uploads</legend>
+        <label>PAN Card <input type="file" name="panFile" required /></label>
+        <label>Aadhaar Card <input type="file" name="aadhaarFile" required /></label>
+        <label>Address Proof <input type="file" name="addressProof" required /></label>
+        <label>Passport Photo <input type="file" name="photo" required /></label>
+        <label>Declaration/Undertaking <input type="file" name="declaration" required /></label>
+      </fieldset>
+
+      <button type="submit">Submit Application</button>
+      <button type="reset">Reset</button>
+    </form>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-app.js";
+    import { getDatabase, ref, set, push, serverTimestamp } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-database.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyBHRob51cCRs_5lfd8TABi_GwJu2ry0-pw",
+      authDomain: "license-data-5efe4.firebaseapp.com",
+      databaseURL: "https://license-data-5efe4-default-rtdb.asia-southeast1.firebasedatabase.app",
+      projectId: "license-data-5efe4",
+      storageBucket: "license-data-5efe4.appspot.com",
+      messagingSenderId: "238768267077",
+      appId: "1:238768267077:web:df53282d6764222cac282c"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getDatabase(app);
+
+    document.getElementById("licenseForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      const formData = new FormData(e.target);
+      let textData = {};
+
+      for (let [key, value] of formData.entries()) {
+        if (!(value instanceof File)) {
+          textData[key] = value;
+        }
+      }
+
+      textData.status = "pending";
+      textData.submissionDate = new Date().toISOString();
+
+      const newRef = push(ref(db, "applications"));
+      set(newRef, textData)
+        .then(() => {
+          fetch("http://127.0.0.1:5000/upload", {
+            method: "POST",
+            body: formData
+          })
+          .then(res => res.json())
+          .then(() => {
+            alert("✅ Application submitted successfully!");
+            e.target.reset();
+          })
+          .catch(err => {
+            console.error("❌ File upload failed:", err);
+            alert("❌ Failed to upload files");
+          });
+        })
+        .catch(err => {
+          console.error("❌ Failed to save data:", err);
+          alert("❌ Failed to save form data");
+        });
+    });
+  </script>
+</body>
+</html>
